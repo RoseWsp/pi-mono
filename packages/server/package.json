@@ -1,0 +1,46 @@
+{
+	"name": "@mariozechner/pi-server",
+	"version": "0.68.0",
+	"description": "WebSocket server that bridges the pi coding agent to web frontends",
+	"type": "module",
+	"bin": {
+		"pi-server": "dist/cli.js"
+	},
+	"main": "./dist/index.js",
+	"types": "./dist/index.d.ts",
+	"files": [
+		"dist",
+		"README.md"
+	],
+	"scripts": {
+		"clean": "shx rm -rf dist",
+		"build": "tsgo -p tsconfig.build.json && shx chmod +x dist/cli.js",
+		"dev": "tsgo -p tsconfig.build.json --watch --preserveWatchOutput",
+		"prepublishOnly": "npm run clean && npm run build"
+	},
+	"dependencies": {
+		"@mariozechner/pi-agent-core": "^0.68.0",
+		"@mariozechner/pi-ai": "^0.68.0",
+		"@mariozechner/pi-coding-agent": "^0.68.0",
+		"@sinclair/typebox": "^0.34.41",
+		"ws": "^8.18.0"
+	},
+	"devDependencies": {
+		"@types/node": "^24.3.0",
+		"@types/ws": "^8.18.0",
+		"shx": "^0.4.0",
+		"typescript": "^5.7.3"
+	},
+	"keywords": [
+		"ai",
+		"agent",
+		"websocket",
+		"server",
+		"coding-agent"
+	],
+	"author": "Mario Zechner",
+	"license": "MIT",
+	"engines": {
+		"node": ">=20.0.0"
+	}
+}
